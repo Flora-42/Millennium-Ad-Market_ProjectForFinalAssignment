@@ -1,0 +1,8 @@
+AdMarket.exe
+adstore.dll
+__pycache__/
+*.pyc
+*.lock
+*.tmp
+test-output/
+submissions/
