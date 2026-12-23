@@ -10,10 +10,25 @@ internal static class Packing {
     // Fill the lowest open span with the earliest pending ad that fits.
     // Raise unusably narrow gaps to their nearest neighbour, then try again.
     internal static List<Tile> Arrange(IEnumerable<Ad> ads,int width){
-        width=Math.Max(1,width); var tiles=new List<Tile>(); int x=0,y=0,row=0;
-        foreach(Ad ad in ads){int w=Math.Min(width,ad.Width),h=Math.Max(1,(int)Math.Round(ad.Height*w/(double)ad.Width));
-            if(x+w>width){x=0;y+=row+2;row=0;}
-            tiles.Add(new Tile{Ad=ad,Box=new Rectangle(x,y,w,h)});x+=w+2;row=Math.Max(row,h);}
+        var pending=new List<Ad>(ads);
+        var tiles=new List<Tile>();width=Math.Max(1,width);
+        int[] skyline=new int[width];
+        while(pending.Count>0){
+            int y=skyline.Min(),left=Array.IndexOf(skyline,y),end=left+1;
+            while(end<width && skyline[end]==y)end++;
+            int space=end-left;
+            int index=pending.FindIndex(a=>Math.Min(width,a.Width)+(end==width?0:2)<=space);
+            if(index<0){
+                int leftHeight=left==0?int.MaxValue:skyline[left-1];
+                int rightHeight=end==width?int.MaxValue:skyline[end];
+                for(int x=left;x<end;x++)skyline[x]=Math.Min(leftHeight,rightHeight);
+                continue;
+            }
+            Ad ad=pending[index];pending.RemoveAt(index);
+            int w=Math.Min(width,ad.Width),h=Math.Max(1,(int)Math.Round(ad.Height*w/(double)ad.Width));
+            tiles.Add(new Tile{Ad=ad,Box=new Rectangle(left,y,w,h)});
+            for(int x=left;x<Math.Min(end,left+w+2);x++)skyline[x]=y+h+2;
+        }
         return tiles;
     }
 }
