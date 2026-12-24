@@ -21,6 +21,9 @@ internal partial class MainForm {
         status.SelectedIndexChanged+=(s,e)=>{if(manage)RefreshGrid();};
         var acts=UI.Bar(39,Color.Silver);
         acts.Controls.Add(UI.Btn("查看素材",()=>Selected(Details),Color.White));
+        acts.Controls.Add(UI.Btn("修改广告",()=>Selected(id=>Edit(id)),Color.White));
+        acts.Controls.Add(UI.Btn("上架 / 下架",()=>Selected(id=>Guard(()=>{byte[] b;Ad a=Db.Get(id,true,out b);a.Active=1-a.Active;Db.Change(1,a,b,true);RefreshGrid();Notice("更新成功 · "+a.Title); })),Color.White));
+        acts.Controls.Add(UI.Btn("删除",()=>Selected(Delete),Color.MistyRose));
         grid=new DataGridView{Dock=DockStyle.Fill,ReadOnly=true,AllowUserToAddRows=false,AllowUserToDeleteRows=false,RowHeadersVisible=false,SelectionMode=DataGridViewSelectionMode.FullRowSelect,MultiSelect=false,AutoSizeColumnsMode=DataGridViewAutoSizeColumnsMode.Fill,BackgroundColor=Color.WhiteSmoke,EnableHeadersVisualStyles=false};
         grid.ColumnHeadersDefaultCellStyle.BackColor=UI.Navy;grid.ColumnHeadersDefaultCellStyle.ForeColor=Color.White;
         grid.AlternatingRowsDefaultCellStyle.BackColor=UI.Cream;
