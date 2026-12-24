@@ -57,7 +57,6 @@ internal sealed class Media:IDisposable {
         }
     }
     internal byte[] Crop(Size target,RectangleF crop){
-        if(IsGif)throw new NotSupportedException("GIF 多帧裁剪将在下一任务加入。");
         using(var output=new MemoryStream()){
             using(var frame=new Bitmap(target.Width,target.Height,PixelFormat.Format24bppRgb)){
                 for(int i=0;i<Count;i++){
