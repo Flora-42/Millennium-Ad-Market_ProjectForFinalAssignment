@@ -37,13 +37,13 @@ internal sealed class Media:IDisposable {
     internal bool At(long ms){
         if(Count<=1)return false;
         int was=current;
-        if(start<0)start=ms;
-        ms=Math.Max(0,ms-start);
+        ms=ElapsedSinceFirstDisplay(ms);
         if(Loop!=0 && ms>=period*(Loop<0?1:Loop+1)){Frame(Count-1);return was!=current;}
         long t=ms%period;int i=0;
         while(i<Count-1 && t>=Math.Max(2,Delays[i])*10L){t-=Math.Max(2,Delays[i])*10L;i++;}
         Frame(i);return was!=current;
     }
+    long ElapsedSinceFirstDisplay(long ms){if(start<0)start=ms;return Math.Max(0,ms-start);}
     internal RectangleF Region(Size target,float zoom,float x,float y){
         float scale=Math.Min((float)Picture.Width/target.Width,(float)Picture.Height/target.Height)/zoom;
         float w=scale*target.Width,h=scale*target.Height;

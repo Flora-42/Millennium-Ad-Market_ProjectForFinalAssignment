@@ -76,12 +76,12 @@ internal partial class MainForm {
                 if(a.Title.Length==0||a.Owner.Length==0||a.Category.Length==0||p.Source==null){error.Text="请填写广告标题、广告主、分类，并选择素材。";return;}
                 Size size=p.Output;bool recrop=changed||original==null||size.Width!=a.Width||size.Height!=a.Height||p.Zoom!=1;
                 Action save=()=>{byte[] b=recrop?p.Source.Crop(size,p.CropRegion()):original;
-                    a.Width=size.Width;a.Height=size.Height;Db.Change(id.HasValue?1:0,a,b,true);Pop();UpdatePage();Notice((id.HasValue?"修改成功":"广告已添加")+" · #"+a.Id+" "+a.Title);
+                    a.Width=size.Width;a.Height=size.Height;Db.Change(id.HasValue?1:0,a,b,true);Pop();UpdatePage();Notice((id.HasValue?"修改成功":"模拟充值成功，广告已添加")+" · #"+a.Id+" "+a.Title);
                 };
-                if(id.HasValue)Guard(save);else Confirm("新增广告","确认新增「"+a.Title+"」？","确认添加",save);
+                if(id.HasValue)Guard(save);else Confirm("广告位模拟充值","「"+a.Title+"」将以 "+Formats.Label(size)+" 发布。点击充值确认添加，本次演示金额为 0 元。","充值并添加（模拟）",save);
             };
             ActionAt(c,"取消",Pop,362,434,84,Color.White);
-            ActionAt(c,id.HasValue?"保存修改":"确认新增",commit,454,434,187,UI.Yellow);
+            ActionAt(c,id.HasValue?"保存修改":"下一步 · 模拟充值",commit,454,434,187,UI.Yellow);
             title.Focus();
         });
     }
