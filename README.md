@@ -8,10 +8,15 @@ An Advertising Information Management System Based on a Singly Linked List
 
 ## 里程碑
 
-M1 完成场景、数据格式、模块图和样例。M2 将基础函数接入程序并验证读写和增删改查。M3 完成全部功能、测试和课程设计报告。按真实成果标记同名标签。
+M1 完成场景、数据格式、模块图和样例。
+M2 将基础函数接入程序并验证读写和增删改查。
+M3 完成全部功能、测试和课程设计报告。
 
 ## 编译与样例
 
 Windows x64，准备 GCC MinGW-w64 UCRT64 及 .NET Framework 4.x。基础实现合并后，在源码根目录执行 `build.cmd`，启动 `AdMarket.exe`。运行包需包含同目录的 `adstore.dll` 和 `samples/`。按 F12 退出。
-
 示例库 `samples/千禧广告集市.adb` 含虚构广告 48 条，其中 47 条在投、1 条下架。另外一张 PNG 和一幅 GIF 供导入测试。
+
+## 最终打包
+
+项目通过 Windows PowerShell 运行 `powershell -ExecutionPolicy Bypass -File scripts/package.ps1` 生成最终文件。打包内容包括项目源码、可运行程序、样例文件及相关说明，统一保存在 `submissions` 目录下。
