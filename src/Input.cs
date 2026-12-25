@@ -11,7 +11,7 @@ internal sealed class LocalInput:IMessageFilter {
         if(m.Msg==0x100 || m.Msg==0x104){
             var key=(Keys)m.WParam.ToInt32();
             if(key==Keys.F12){form.LeaveApp();return true;}
-            // M2: allow normal Alt+F4.
+            if(key==Keys.F4 && (Control.ModifierKeys&Keys.Alt)!=0)return true;
         }
         if(m.Msg==0x119){CloseGestureInfoHandle(m.LParam);return true;}
         if(m.Msg==0x319){

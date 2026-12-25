@@ -75,7 +75,7 @@ internal partial class MainForm:Form {
     }
     internal void LeaveApp(){if(ExitRequested)return;ExitRequested=true;Close();}
     protected override bool ProcessCmdKey(ref Message msg,Keys key){
-        if(key==Keys.F12){LeaveApp();return true;}
+        if(key==Keys.F12){LeaveApp();return true;}if(key==(Keys.Alt|Keys.F4))return true;
         if(key==Keys.Escape&&layers.Count>0){Pop();return true;}
         if(key==(Keys.Control|Keys.F)&&layers.Count==0){Manager();query.Focus();return true;}
         if(key==(Keys.Control|Keys.N)&&layers.Count==0){Edit(null);return true;}
@@ -87,7 +87,7 @@ internal partial class MainForm:Form {
             if(command==1||command==2){m.Result=(IntPtr)1;return;}
         }
         if(m.Msg==0x112){long command=m.WParam.ToInt64()&0xfff0;
-            // M2 allows normal system close.
+            if(command==0xf020||command==0xf060)return;
         }base.WndProc(ref m);
     }
     void Tick(){
@@ -99,7 +99,7 @@ internal partial class MainForm:Form {
         pos.X+=vx*dt;pos.Y+=vy*dt;int x=Math.Max(0,ClientSize.Width-escape.Width),y=Math.Max(0,ClientSize.Height-escape.Height);
         if(pos.X<=0||pos.X>=x)vx=-vx;if(pos.Y<=0||pos.Y>=y)vy=-vy;
         pos.X=Math.Max(0,Math.Min(x,pos.X));pos.Y=Math.Max(0,Math.Min(y,pos.Y));
-        escape.Location=new Point(Math.Max(0,ClientSize.Width-escape.Width-8),5);wall.Tick();if(cropView!=null&&!cropView.IsDisposed)cropView.Tick(now);
+        escape.Location=Point.Round(pos);wall.Tick();if(cropView!=null&&!cropView.IsDisposed)cropView.Tick(now);
         if(detailPreview!=null&&!detailPreview.IsDisposed)detailPreview.Tick(now);
     }
     internal void Notice(string text){LastStatus=text;footer.Text=" F12 退出  ｜  "+text;}
