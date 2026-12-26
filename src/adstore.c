@@ -11,10 +11,7 @@
 #define MAX_DB   (160u * 1024u * 1024u)
 #define MAX_ROWS 4096
 
-typedef struct {
-    int32_t id, width, height, active;
-    wchar_t title[81], owner[65], category[41];
-} Info;
+#include "adstore_interface.h"
 typedef struct Node {
     Info ad;
     uint32_t length;
@@ -22,7 +19,7 @@ typedef struct Node {
     struct Node *next;
 } Node;
 
-typedef struct { Node *head; } Store;
+struct Store { Node *head; };
 
 _Static_assert(sizeof(Info) == 392, "Info layout changed");
 static const char magic[8] = {'A','D','W','A','L','L','0','1'};
@@ -45,25 +42,6 @@ API Store *store_new(void) {
     return (Store *)calloc(1, sizeof(Store));
 }
 
-static Node *append_tail(Store *s, const Info *ad, const void *bytes, int length) {
-    if (!s || !ad || !bytes || length <= 0) return NULL;
-    Node *n = (Node *)calloc(1, sizeof(Node));
-    if (!n) return NULL;
-    n->pixels = (unsigned char *)malloc((size_t)length);
-    if (!n->pixels) { free(n); return NULL; }
-    n->ad = *ad;
-    n->length = (uint32_t)length;
-    memcpy(n->pixels, bytes, (size_t)length);
-    n->next = NULL;
-    if (!s->head) {
-        s->head = n;
-    } else {
-        Node *cur = s->head;
-        while (cur->next) cur = cur->next;
-        cur->next = n;
-    }
-    return n;
-}
 API void store_free(Store *s) {
     if (!s) return;
     Node *cur = s->head;
@@ -123,75 +101,15 @@ API void store_stats(Store *s, int *v) {
         v[i]++;
     }
 }
-static int read_n(FILE *f, void *p, size_t n) { return fread(p, 1, n, f) == n; }
-static int write_n(FILE *f, const void *p, size_t n) { return fwrite(p, 1, n, f) == n; }
+/* Return the link that holds the record, or the empty tail link. */
+static Node **locate(Store *s, int id) {
+    Node **link = &s->head;
+    while (*link && (*link)->ad.id != id) link = &(*link)->next;
+    return link;
+}
+#include "adstore_sort.inc"
+#include "adstore_file.inc"
 
-static uint32_t hash_bytes(uint32_t h, const void *buf, size_t n) {
-    const unsigned char *p = (const unsigned char *)buf;
-    while (n--) h = (h ^ *p++) * 16777619u;
-    return h;
-}
-static uint32_t check(Node *n) {
-    return hash_bytes(hash_bytes(2166136261u, &n->ad, sizeof(Info)), n->pixels, n->length);
-}
-static const uint32_t record_extra = sizeof(Info) + 8;
-
-API int store_save(Store *s, const wchar_t *path) {
-    if (!s || !path) return 0;
-    uint32_t count = 0;
-    uint64_t total = 12;
-    for (Node *n = s->head; n; n = n->next) { count++; total += record_extra + n->length; }
-    if (total > MAX_DB || count > MAX_ROWS) return 0;
-    size_t chars = wcslen(path) + 64;
-    wchar_t *tmp = (wchar_t *)calloc(chars, sizeof(wchar_t));
-    if (!tmp) return 0;
-    swprintf(tmp, chars, L"%ls.%lu.%llu.tmp", path,
-             GetCurrentProcessId(), (unsigned long long)GetTickCount64());
-    FILE *f = _wfopen(tmp, L"wbx");
-    if (!f) { free(tmp); return 0; }
-    int ok = write_n(f, magic, 8) && write_n(f, &count, 4);
-    for (Node *n = s->head; ok && n; n = n->next) {
-        uint32_t hash = check(n);
-        ok = write_n(f, &n->ad, sizeof(Info)) && write_n(f, &n->length, 4) &&
-             write_n(f, &hash, 4) && write_n(f, n->pixels, n->length);
-    }
-    if (ok) ok = fflush(f) == 0 && _commit(_fileno(f)) == 0;
-    if (fclose(f) != 0) ok = 0;
-    if (ok) ok = MoveFileExW(tmp, path, MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH) != 0;
-    if (!ok) DeleteFileW(tmp);
-    free(tmp);
-    return ok;
-}
-
-API Store *store_load(const wchar_t *path) {
-    if (!path) return NULL;
-    FILE *f = _wfopen(path, L"rb");
-    if (!f) return NULL;
-    __int64 size = _filelengthi64(_fileno(f));
-    char header[8];
-    uint32_t count = 0;
-    Store *s = store_new();
-    int ok = s && size >= 12 && size <= MAX_DB &&
-             read_n(f, header, 8) && !memcmp(header, magic, 8) &&
-             read_n(f, &count, 4) && count <= MAX_ROWS;
-    for (uint32_t i = 0; ok && i < count; i++) {
-        Node *n = (Node *)calloc(1, sizeof(Node));
-        uint32_t expected = 0;
-        ok = n && read_n(f, &n->ad, sizeof(Info)) && valid(&n->ad) &&
-             read_n(f, &n->length, 4) && n->length > 0 && n->length <= MAX_BLOB &&
-             read_n(f, &expected, 4);
-        if (ok) {
-            n->pixels = (unsigned char *)malloc(n->length);
-            ok = n->pixels && read_n(f, n->pixels, n->length) && check(n) == expected;
-        }
-        if (ok) append_tail(s, &n->ad, n->pixels, (int)n->length);
-        dispose_node(n);
-    }
-    if (ok) ok = fgetc(f) == EOF && !ferror(f);
-    fclose(f);
-    if (!ok) { store_free(s); return NULL; }
-    return s;
-}
 API int store_change(Store *s, int op, const Info *ad,
                      const void *bytes, int length, const wchar_t *path) {
     if (!s || !ad || op < 0 || op > 2) return 0;
