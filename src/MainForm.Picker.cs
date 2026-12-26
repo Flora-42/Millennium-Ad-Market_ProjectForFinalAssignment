@@ -21,7 +21,7 @@ internal partial class MainForm {
             try{string full=Path.GetFullPath(path);var entries=new DirectoryInfo(full);
                 var dirs=entries.GetDirectories().OrderBy(f=>f.Name).ToArray();
                 var files=entries.GetFiles().Where(f=>kind==PickKind.Media?new[]{".jpg",".jpeg",".png",".bmp",".gif"}.Contains(f.Extension.ToLowerInvariant()):f.Extension.Equals(".adb",StringComparison.OrdinalIgnoreCase)).OrderBy(f=>f.Name).ToArray();
-                list.Items.Clear();list.Items.Add("..");foreach(var d in dirs)list.Items.Add("["+d.Name+"]");foreach(var f in files)list.Items.Add(new PickFile(f.Name));dir=full;addr.Text=dir;name.Clear();err.Text="";
+                list.Items.Clear();list.Items.Add("..");foreach(var d in dirs)list.Items.Add("["+d.Name+"]");foreach(var f in files)list.Items.Add(new PickFile(f.Name));dir=full;addr.Text=dir;ResetPickedName(name,err);
             }catch(Exception e){err.Text=e.Message;}
         };
         Action choose=()=>{
@@ -49,6 +49,7 @@ internal partial class MainForm {
         ActionAt(c,"取消",Pop,421,392,98,Color.White);ActionAt(c,kind==PickKind.NewDb?"创建文件":"打开文件",choose,526,392,130,UI.Yellow);
         browse(dir);
     }
+    static void ResetPickedName(TextBox name,Label error){name.Clear();error.Text="";}
     sealed class PickFile{string name;internal PickFile(string n){name=n;}public override string ToString(){return name;}}
 }
 }
