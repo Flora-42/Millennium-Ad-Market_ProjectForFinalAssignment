@@ -1,8 +1,14 @@
 # 五人实际贡献登记
 | 成员 | 姓名/学号 | GitHub | M1 两次真实提交 | M2 两次真实提交 | M3 两次真实提交 |
 |---|---|---|---|---|---|
-| A | 待填 | 待填 | 待填 | 待填 | 待填 |
-| B | 待填 | 待填 | 待填 | 待填 | 待填 |
-| C | 待填 | 待填 | 待填 | 待填 | 待填 |
-| D | 待填 | 待填 | 待填 | 待填 | 待填 |
-| EF | 待填 | 待填 | 待填 | 待填 | 待填 |
+| A | 李乐阳 | yjbyang | [baf03fc](https://github.com/Flora-42/Millennium-Ad-Market_ProjectForFinalAssignment/commit/baf03fcd5ea89a17ef8b06e85187eb4776d2b3c1)、[7441ee2](https://github.com/Flora-42/Millennium-Ad-Market_ProjectForFinalAssignment/commit/7441ee2caff27b93adfeae219ee1cf075a9c3f02) | [57d0a20](https://github.com/Flora-42/Millennium-Ad-Market_ProjectForFinalAssignment/commit/57d0a20fbdcdef81e2056f3bf5ca13d874d774eb)、[3a71eed](https://github.com/Flora-42/Millennium-Ad-Market_ProjectForFinalAssignment/commit/3a71eedb09d9c46387bf31cd8d446b644ce955e9) | 待填 |
+| B | 张子悦 | chloezhang-coder | [113c163](https://github.com/Flora-42/Millennium-Ad-Market_ProjectForFinalAssignment/commit/113c1630cac2388ec1f688a016c2b2cc38890225)、[12f6367](https://github.com/Flora-42/Millennium-Ad-Market_ProjectForFinalAssignment/commit/12f6367d811c3dee242c8c3349b8936e132fc99d) | [a179eae](https://github.com/Flora-42/Millennium-Ad-Market_ProjectForFinalAssignment/commit/a179eae8ee8aefbbfd9b215a319d2843ec165f0e)、[c962252](https://github.com/Flora-42/Millennium-Ad-Market_ProjectForFinalAssignment/commit/c962252b5ffc1cff54fbd386ce27ef1d823eb3fe) | 待填 |
+| C | 毛一鸣 | Flora-42 | [e98d28a](https://github.com/Flora-42/Millennium-Ad-Market_ProjectForFinalAssignment/commit/e98d28a5e9346a2a68af439596c346951beaebd2)、[5c61376](https://github.com/Flora-42/Millennium-Ad-Market_ProjectForFinalAssignment/commit/5c61376e6a528aa90127bcb796252a7514a2418d) | [e568db5](https://github.com/Flora-42/Millennium-Ad-Market_ProjectForFinalAssignment/commit/e568db5da292ae21bebccc8f9ec6c438600b8726)、[df00701](https://github.com/Flora-42/Millennium-Ad-Market_ProjectForFinalAssignment/commit/df00701bbbd67a50d4fcd2d0d160dfa3943a40ca) | 待填 |
+| D | 石亦涵 | Syh080627 | [44acc16](https://github.com/Flora-42/Millennium-Ad-Market_ProjectForFinalAssignment/commit/44acc16d8897a59d0a634bfa9417b643d71979be)、[3b12d6b](https://github.com/Flora-42/Millennium-Ad-Market_ProjectForFinalAssignment/commit/3b12d6b08f325ec62bf086c2e6bec5680235a6f6) | [0fe6294](https://github.com/Flora-42/Millennium-Ad-Market_ProjectForFinalAssignment/commit/0fe629415604d4c5850062b03b81ad52d696cb72)、[ea9ec46](https://github.com/Flora-42/Millennium-Ad-Market_ProjectForFinalAssignment/commit/ea9ec46ff03e8a893ed0161a8f1dc00bc8014d22) | 待填 |
+| EF | 李仁欣 | digui-cyber | [b735fb5](https://github.com/Flora-42/Millennium-Ad-Market_ProjectForFinalAssignment/commit/b735fb5b6e581e6d921df868dc99b2bf02e1d7f8)、[4922827](https://github.com/Flora-42/Millennium-Ad-Market_ProjectForFinalAssignment/commit/4922827cc5674592efd0f6742a216e1733738943) | [4857950](https://github.com/Flora-42/Millennium-Ad-Market_ProjectForFinalAssignment/commit/485795031e6c44c5e816698accb6a3de1d290a98)、[4b6640d](https://github.com/Flora-42/Millennium-Ad-Market_ProjectForFinalAssignment/commit/4b6640dec9b8aa962707c9a5f3231f483953b764) | 待填 |
+
+## 版本说明
+
+M2 的部分提交标题为默认上传说明。按提交详情中的 Files changed 核对实际作者和文件。M2 已包含部分素材处理及综合测试，M3 进一步补充边界检查和验证入口。M3 使用 AI 辅助生成集成修复与测试参考，组员按实际独立完成、修改和验证的内容登记。公开仓库不填写完整学号。
+
+[历史改动索引](history-m1-m2.md) · 以上为各阶段代表提交，姓名与账号由分工匹配，请本人复核。
