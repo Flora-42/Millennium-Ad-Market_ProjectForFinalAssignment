@@ -17,6 +17,7 @@ static const uint32_t record_extra = sizeof(Info) + 8;
 
 /* ===== B4：保存（临时文件 + 原子替换） ===== */
 API int store_save(Store *s, const wchar_t *path){
+    if (!s || !path || !*path) return 0;
     uint32_t count = 0;
     uint64_t total = 12;
     for (Node *n = s->head; n; n = n->next) {
@@ -46,6 +47,7 @@ API int store_save(Store *s, const wchar_t *path){
 
 /* ===== B3：加载（读进新链表，全通过才接管） ===== */
 API Store *store_load(const wchar_t *path){
+    if (!path || !*path) return NULL;
     FILE *f = _wfopen(path, L"rb");
     if (!f) return NULL;
     __int64 size = _filelengthi64(_fileno(f));
