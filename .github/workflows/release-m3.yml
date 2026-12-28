@@ -1,0 +1,35 @@
+name: Publish M3
+on:
+  push:
+    branches: [release-m3-213b5c2]
+permissions:
+  contents: write
+jobs:
+  release:
+    if: github.actor == 'Flora-42'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Check and package the tested version
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD^)" = "213b5c253a58a44518e67c4c9e842907e7f7ebe0"
+          echo 'c8656c16e161022785240434d7c925318d6c96b13d3351caf3e679ce510dc105  AdMarket.exe' | sha256sum -c -
+          echo 'c993527b64af35e96171a4b7169cb063d3d2180f5170206075e56360ccd966af  adstore.dll' | sha256sum -c -
+          git archive --format=zip -o AdMarket_Source.zip 213b5c253a58a44518e67c4c9e842907e7f7ebe0
+          zip -qr AdMarket_Win64.zip AdMarket.exe adstore.dll samples
+          cp docs/run.md Run_Instructions.md
+          cp samples/千禧广告集市.adb Sample_Ads.adb
+      - name: Publish and confirm tag and assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -eu
+          gh release create M3 --target 213b5c253a58a44518e67c4c9e842907e7f7ebe0 --title 'M3 · 千禧广告大集市 2003' --notes '完整实现广告库增删改查、排序统计、文件读写、图片与 GIF 裁剪及模拟充值。Windows 64 位请解压 AdMarket_Win64.zip，运行 AdMarket.exe，按 F12 退出。源码、示例库和运行说明见附件。验收用例和测试记录见仓库 tests 目录。' AdMarket_Source.zip AdMarket_Win64.zip Sample_Ads.adb Run_Instructions.md
+          gh release view M3 --json tagName,isDraft,assets --jq '.tagName, .isDraft, (.assets[].name)'
+          test "$(gh api repos/$GH_REPO/git/ref/tags/M3 --jq .object.sha)" = "213b5c253a58a44518e67c4c9e842907e7f7ebe0"
