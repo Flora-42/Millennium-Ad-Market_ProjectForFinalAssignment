@@ -1,7 +1,8 @@
-# M1 与 M2 历史改动索引
-按当前版本向前查询的最近 50 条记录摘录。日期为北京时间。路径来自提交详情，含删除及重复修改，不代表每条均可计分。请点击短编号查看差异。
+# M1、M2 历史索引
 
-|日期|账号|提交|涉及路径|
+截至 M2 的 64 条提交。日期按北京时间，路径包含删除。
+
+|日期|账号|提交|涉及文件|
 |---|---|---|---|
 |2026-12-26|Syh080627|[13502ab](https://github.com/Flora-42/Millennium-Ad-Market_ProjectForFinalAssignment/commit/13502ababf50debce53b75d71631e6b22939eb5c)|tests/media-cases.md、tests/publish-final.md|
 |2026-12-26|Syh080627|[8fb6212](https://github.com/Flora-42/Millennium-Ad-Market_ProjectForFinalAssignment/commit/8fb62124d0941330b89a468e357c7d37cc42c2bb)|src/MainForm.Editor.cs、src/Media.cs|
@@ -28,7 +29,7 @@
 |2026-12-23|digui-cyber|[6e872e9](https://github.com/Flora-42/Millennium-Ad-Market_ProjectForFinalAssignment/commit/6e872e9c726af8f7738a98100083832b213622a1)|docs/run.md|
 |2026-12-23|digui-cyber|[4857950](https://github.com/Flora-42/Millennium-Ad-Market_ProjectForFinalAssignment/commit/485795031e6c44c5e816698accb6a3de1d290a98)|src/Checks.cs、src/Input.cs、src/MainForm.DialogBase.cs、src/MainForm.cs、src/Program.cs、src/Samples.cs、src/Wall.cs|
 |2026-12-23|yjbyang|[3a71eed](https://github.com/Flora-42/Millennium-Ad-Market_ProjectForFinalAssignment/commit/3a71eedb09d9c46387bf31cd8d446b644ce955e9)|src/adstore.c|
-|2026-12-23|yjbyang|[e7f0893](https://github.com/Flora-42/Millennium-Ad-Market_ProjectForFinalAssignment/commit/e7f0893f907892b9c6c2793989ab2ab30792e4aa)|待查|
+|2026-12-23|yjbyang|[e7f0893](https://github.com/Flora-42/Millennium-Ad-Market_ProjectForFinalAssignment/commit/e7f0893f907892b9c6c2793989ab2ab30792e4aa)|无文件差异|
 |2026-12-23|chloezhang-coder|[c962252](https://github.com/Flora-42/Millennium-Ad-Market_ProjectForFinalAssignment/commit/c962252b5ffc1cff54fbd386ce27ef1d823eb3fe)|docs/file-io.md、src/adstore_file.inc|
 |2026-12-23|yjbyang|[57d0a20](https://github.com/Flora-42/Millennium-Ad-Market_ProjectForFinalAssignment/commit/57d0a20fbdcdef81e2056f3bf5ca13d874d774eb)|src/adstore.c|
 |2026-12-22|chloezhang-coder|[a179eae](https://github.com/Flora-42/Millennium-Ad-Market_ProjectForFinalAssignment/commit/a179eae8ee8aefbbfd9b215a319d2843ec165f0e)|src/Data.cs、src/adstore_file.inc|
@@ -39,7 +40,7 @@
 |2026-12-21|Syh080627|[3b12d6b](https://github.com/Flora-42/Millennium-Ad-Market_ProjectForFinalAssignment/commit/3b12d6b08f325ec62bf086c2e6bec5680235a6f6)|tests/publish-plan.md|
 |2026-12-21|Syh080627|[c707621](https://github.com/Flora-42/Millennium-Ad-Market_ProjectForFinalAssignment/commit/c707621b0bb91a805b119d7d960efbdfd3d35da8)|samples/two-colors.png、samples/two-frames.gif|
 |2026-12-21|Syh080627|[551c5eb](https://github.com/Flora-42/Millennium-Ad-Market_ProjectForFinalAssignment/commit/551c5ebd1a3bac46f605ab2fbff541157d9e4cb6)|prototypes/crop_model.py|
-|2026-12-21|Syh080627|[0be3658](https://github.com/Flora-42/Millennium-Ad-Market_ProjectForFinalAssignment/commit/0be36583e2b7c51c1a785b8eaf47712565566452)|待查|
+|2026-12-21|Syh080627|[0be3658](https://github.com/Flora-42/Millennium-Ad-Market_ProjectForFinalAssignment/commit/0be36583e2b7c51c1a785b8eaf47712565566452)|无文件差异|
 |2026-12-21|Syh080627|[44acc16](https://github.com/Flora-42/Millennium-Ad-Market_ProjectForFinalAssignment/commit/44acc16d8897a59d0a634bfa9417b643d71979be)|docs/media-plan.md|
 |2026-12-21|digui-cyber|[30026f7](https://github.com/Flora-42/Millennium-Ad-Market_ProjectForFinalAssignment/commit/30026f7aeb284393a7f5cacd74fdf924cbea50e7)|.gitignore|
 |2026-12-21|digui-cyber|[3f8d1fa](https://github.com/Flora-42/Millennium-Ad-Market_ProjectForFinalAssignment/commit/3f8d1fa676ba57ad8f60c8fd31952c612adf74e4)|README.md|
@@ -53,3 +54,17 @@
 |2026-12-21|Flora-42|[e98d28a](https://github.com/Flora-42/Millennium-Ad-Market_ProjectForFinalAssignment/commit/e98d28a5e9346a2a68af439596c346951beaebd2)|docs/admin-flow.md|
 |2026-12-21|Flora-42|[4982a6f](https://github.com/Flora-42/Millennium-Ad-Market_ProjectForFinalAssignment/commit/4982a6f37ddf6294e4e85adf3bab04b849cf57e0)|build/.lrx|
 |2026-12-21|Flora-42|[c0fd50b](https://github.com/Flora-42/Millennium-Ad-Market_ProjectForFinalAssignment/commit/c0fd50bf28c299b2c58645946630a84e49526035)|tools/.gitkeep|
+|2026-12-21|Flora-42|[4e2bc0c](https://github.com/Flora-42/Millennium-Ad-Market_ProjectForFinalAssignment/commit/4e2bc0c20ab8a5f23f0746a0a5f74487f240e28a)|submissions/.gitkeep|
+|2026-12-21|Flora-42|[478b445](https://github.com/Flora-42/Millennium-Ad-Market_ProjectForFinalAssignment/commit/478b445dfac1353ee77f936453ac9a9fe127cb97)|report/aaaa|
+|2026-12-21|Flora-42|[e898665](https://github.com/Flora-42/Millennium-Ad-Market_ProjectForFinalAssignment/commit/e8986652ba4d0b41d8f82fae9e46356944695646)|report/.gitkeep|
+|2026-12-21|Flora-42|[9349d3d](https://github.com/Flora-42/Millennium-Ad-Market_ProjectForFinalAssignment/commit/9349d3d82fa3eb1fc3b70591760256bcf38a4e95)|report/aaaa|
+|2026-12-21|Flora-42|[cd62575](https://github.com/Flora-42/Millennium-Ad-Market_ProjectForFinalAssignment/commit/cd625759282500ef4406012b11ce1b9436ab02a0)|report/.gitkeep|
+|2026-12-21|Flora-42|[1169843](https://github.com/Flora-42/Millennium-Ad-Market_ProjectForFinalAssignment/commit/1169843c38d4df6b263f18b834012ad8288c2a5e)|prototypes/.gitkeep|
+|2026-12-21|Flora-42|[8a7981d](https://github.com/Flora-42/Millennium-Ad-Market_ProjectForFinalAssignment/commit/8a7981df5a1da78a766ab98f5a69d20c597d6f38)|videos/.gitkeep|
+|2026-12-21|Flora-42|[802f442](https://github.com/Flora-42/Millennium-Ad-Market_ProjectForFinalAssignment/commit/802f4428e64c3a9dc2b9623045d16dc9a8072e0f)|submissions/.gitkeep|
+|2026-12-21|Flora-42|[7e7ed8c](https://github.com/Flora-42/Millennium-Ad-Market_ProjectForFinalAssignment/commit/7e7ed8cc90dfbe41e7fd24fdf54c5f1aba3c9571)|report/.gitkeep|
+|2026-12-21|Flora-42|[11b89fc](https://github.com/Flora-42/Millennium-Ad-Market_ProjectForFinalAssignment/commit/11b89fc584b21df3ca3f00c61f83f3a3de29e6a0)|samples/.gitkeep|
+|2026-12-21|Flora-42|[82ece61](https://github.com/Flora-42/Millennium-Ad-Market_ProjectForFinalAssignment/commit/82ece61d9f5bf8d95882a4c5eb2be70ea968c1e0)|tests/.gitkeep|
+|2026-12-21|Flora-42|[b30376e](https://github.com/Flora-42/Millennium-Ad-Market_ProjectForFinalAssignment/commit/b30376e73c5c193cd2b4bd1ebf364dce7a4a407d)|docs/.gitkeep|
+|2026-12-21|Flora-42|[2b80a77](https://github.com/Flora-42/Millennium-Ad-Market_ProjectForFinalAssignment/commit/2b80a77b599993a3aefa6a23c8f917ce0319a6b4)|src/.gitkeep|
+|2026-12-15|Flora-42|[f19c110](https://github.com/Flora-42/Millennium-Ad-Market_ProjectForFinalAssignment/commit/f19c1106c4a13bb56fdc5c43bbf8ff31561414e2)|README.md|

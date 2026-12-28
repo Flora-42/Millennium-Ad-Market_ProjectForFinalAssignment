@@ -4,7 +4,7 @@ An Advertising Information Management System Based on a Singly Linked List
 
 这是《高级语言程序设计》课程设计。系统用于管理和展示广告，支持文件导入、单链表维护、查询、增加、删除、修改、排序与统计。特色流程把图片或GIF定尺裁剪，经模拟充值后加入广告库。
 
-小组成员及分工见实际填写的贡献表。五人分工：李乐阳负责单链表，张子悦负责文件读写，毛一鸣负责管理界面，石亦涵负责素材发布，李仁欣负责广告墙、退出、构建测试及交付。前端设计及 M3 集成修复、测试草稿使用了 AI 辅助。分工和实际实现范围见 docs/contributions.md。
+五人分工：李乐阳负责单链表，张子悦负责文件读写，毛一鸣负责管理界面，石亦涵负责素材发布，李仁欣负责广告墙、退出、构建测试及交付。
 
 ## 里程碑
 
@@ -25,4 +25,13 @@ Windows x64，准备 GCC MinGW-w64 UCRT64 及 .NET Framework 4.x。基础实现�
 
 M2 快照缺少排序入口。M3 中 src/adstore.c 引入 adstore_interface.h、adstore_file.inc 和 adstore_sort.inc。两个 inc 是 C 源码的一部分，只编译一次。单链表负责记录管理、多字段查询、尺寸与状态统计、文件读写和稳定归并排序。C# 负责界面、分类汇总和媒体处理。
 
-在 Windows 命令提示符运行 verify.cmd，依次重建、执行独立 C 测试和应用自测。检查 test-output 下本次生成的 checks.txt。人工验收记录见 tests/final-results.md。请在样例副本上操作。
+在 Windows 命令提示符运行 verify.cmd，依次重建、执行独立 C 测试和应用自测。检查 test-output 下本次生成的 checks.txt。自动化验收与人工复验清单见 tests/final-results.md。请在样例副本上操作。
+
+
+## 测试证据与开发说明
+
+[24 项验收用例](tests/acceptance-cases.csv) · [调试日志](docs/dev-log.md) · [实际贡献核对](docs/contributions.md) · [编译运行](docs/run.md)
+
+## AI 使用说明
+
+我们使用 AI 辅助前端设计、链表与文件模块的集成修复、素材校验、测试编写与执行，以及文档整理。具体改动见[开发日志](docs/dev-log.md)和[分工表](docs/contributions.md)。

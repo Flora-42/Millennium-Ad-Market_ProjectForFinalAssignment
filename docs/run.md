@@ -28,5 +28,7 @@ $p.ExitCode
 
 最终交付时从最终标签重新构建并记录该版本的实际测试结果。
 
-## 阶段说明
-M2 使用确认新增按钮、固定关闭按钮及基础统计；M3 才启用模拟充值、移动退出、排序与分类统计。M2 执行基础自动测试，M3 执行完整测试。
+
+## 测试入口
+
+在解压后的源码根目录打开 cmd，执行 verify.cmd。完整计时测试先运行 set ADMARKET_EXTENDED=1 再运行 verify.cmd，耗时额外约 20 秒。64 位 Python 3 可运行 python -B tests/io_check.py 复核文件读写。界面启动时全屏，按 F12 退出。可用 AdMarket.exe "样例副本.adb" 指定初始库。

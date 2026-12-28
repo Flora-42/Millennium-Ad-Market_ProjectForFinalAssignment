@@ -1,0 +1,12 @@
+PASS 千禧广告集市.adb [48, 47, 14, 15, 8, 11]
+PASS empty.adb [0, 0, 0, 0, 0, 0]
+PASS missing.adb NULL
+PASS store_save 1
+PASS copy.adb [48, 47, 14, 15, 8, 11]
+PASS 48 records including media
+PASS short.adb NULL
+PASS changed.adb NULL
+truncated rejected: bad media length
+corrupt rejected: checksum mismatch
+original unchanged: True
+equal records and embedded media: 48
