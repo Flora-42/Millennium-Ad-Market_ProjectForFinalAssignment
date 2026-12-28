@@ -1,4 +1,4 @@
-﻿using System;
+﻿﻿using System;
 using System.Drawing;
 using System.Drawing.Imaging;
 using System.IO;
@@ -76,6 +76,8 @@ internal partial class MainForm {
                 if(a.Title.Length==0||a.Owner.Length==0||a.Category.Length==0||p.Source==null){error.Text="请填写广告标题、广告主、分类，并选择素材。";return;}
                 Size size=p.Output;bool recrop=changed||original==null||size.Width!=a.Width||size.Height!=a.Height||p.Zoom!=1;
                 Action save=()=>{byte[] b=recrop?p.Source.Crop(size,p.CropRegion()):original;
+                    if(b==null || b.Length==0 || b.Length>16*1024*1024)
+                        throw new InvalidDataException("裁剪结果为空或超过 16 MB，请缩小版位或减少动画帧数。");
                     a.Width=size.Width;a.Height=size.Height;Db.Change(id.HasValue?1:0,a,b,true);Pop();UpdatePage();Notice((id.HasValue?"修改成功":"模拟充值成功，广告已添加")+" · #"+a.Id+" "+a.Title);
                 };
                 if(id.HasValue)Guard(save);else Confirm("广告位模拟充值","「"+a.Title+"」将以 "+Formats.Label(size)+" 发布。点击充值确认添加，本次演示金额为 0 元。","充值并添加（模拟）",save);

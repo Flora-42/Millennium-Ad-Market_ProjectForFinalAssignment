@@ -1,4 +1,4 @@
-﻿using System;
+﻿﻿using System;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Drawing.Imaging;
@@ -14,7 +14,8 @@ internal sealed class Media:IDisposable {
     int current=-1; long period, start=-1;
     internal bool IsGif;
     internal Media(byte[] bytes){
-        if(bytes==null||bytes.Length<8||bytes.Length>16*1024*1024)throw new InvalidDataException("素材文件须在 16 MB 以内。");
+        if(bytes==null||bytes.Length<8)throw new InvalidDataException("素材为空或文件不完整，请重新选择。");
+        if(bytes.Length>16*1024*1024)throw new InvalidDataException("素材文件须在 16 MB 以内。");
         stream=new MemoryStream(bytes,false);
         try {
             Picture=Image.FromStream(stream,true,true);

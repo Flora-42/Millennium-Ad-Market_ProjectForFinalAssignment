@@ -18,6 +18,22 @@ internal static class Checks {
         var method=typeof(MainForm).GetMethod("ProcessCmdKey",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance);
         return (bool)method.Invoke(form,new object[]{new Message(),key});
     }
+    static void Observe(MainForm f,string page){
+        if(Environment.GetEnvironmentVariable("ADMARKET_EXTENDED")!="1")return;
+        var b=All(f).OfType<Button>().First(x=>x.Text=="× 关闭");
+        var watch=System.Diagnostics.Stopwatch.StartNew();
+        var points=new HashSet<Point>();int turns=0;Point prev=b.Location;int dx=0,dy=0;
+        f.pulse.Start();
+        while(watch.ElapsedMilliseconds<10000){
+            Application.DoEvents();System.Threading.Thread.Sleep(30);
+            Point q=b.Location;points.Add(q);
+            int x=Math.Sign(q.X-prev.X),y=Math.Sign(q.Y-prev.Y);
+            if(x*dx<0||y*dy<0)turns++;
+            if(x!=0)dx=x;if(y!=0)dy=y;prev=q;
+        }
+        f.pulse.Stop();
+        Check(b.Visible&&points.Count>30&&turns>0,page+" 10秒，位置数 "+points.Count+"，方向分量反转 "+turns);
+    }
     static void Snapshot(MainForm f,string path){
         using(var image=new Bitmap(f.Width,f.Height)){
             f.DrawToBitmap(image,f.ClientRectangle);
@@ -63,31 +79,56 @@ internal static class Checks {
         using(var db=new Database(file,true))using(var form=new MainForm(db,true)){
             form.Show();Application.DoEvents();form.pulse.Stop();
             Snapshot(form,Path.Combine(dir,"广告大厅.png"));
+            Observe(form,"大厅");
+            var cat=db.Meta(db.Query("",1)[0]).Category;
+            Press(form,cat);
+            int count=db.Query("",1).Count(id=>db.Meta(id).Category==cat);
+            Check(All(form).Any(c=>c.Text.Contains(count.ToString("00")+" 条正在投放")),cat+" 分类在投 "+count);
+            Press(form,"全部广告");
             Check(form.FormBorderStyle==FormBorderStyle.None && !form.MinimizeBox && !form.ControlBox,"无边框、无系统标题栏");
             SendMessage(form.Handle,0x112,(IntPtr)0xf020,IntPtr.Zero);Check(form.WindowState!=FormWindowState.Minimized,"忽略本窗口最小化请求");
             SendMessage(form.Handle,0x112,(IntPtr)0xf060,IntPtr.Zero);Check(Key(form,Keys.Alt|Keys.F4)&&!form.ExitRequested,"忽略普通关闭命令和 Alt+F4");
             Press(form,"▤ 广告库管理");Check(All(form).OfType<DataGridView>().Single().Rows.Count==48,"管理页真实加载 48 行");
-            form.Stats();Check(form.LayerCount==1,"打开统计面板");Key(form,Keys.Escape);
+            form.Stats();
+            Snapshot(form,Path.Combine(dir,"统计.png"));Check(form.LayerCount==1,"打开统计面板");Key(form,Keys.Escape);
+            var query=All(form).OfType<TextBox>().First(x=>x.Visible&&x.MaxLength==80);
+            query.Text="汽水";Press(form,"查询");Snapshot(form,Path.Combine(dir,"查询.png"));
+            query.Text="不存在的广告";Press(form,"查询");
+            Check(form.LastStatus.Contains("未找到"),"未命中时显示未找到");
+            query.Clear();Press(form,"查询");Press(form,"排序");Snapshot(form,Path.Combine(dir,"排序.png"));
             form.Edit(null);Press(form,"下一步 · 模拟充值");Check(form.LayerCount==1&&db.Stats()[0]==48,"必填验证及未充值不发布");
-            var text=All(form).OfType<TextBox>().Where(c=>c.Visible).ToList();text.First(x=>x.MaxLength==80).Text="端到端发布";text.First(x=>x.MaxLength==64).Text="演示商户";
+            var text=All(form).OfType<TextBox>().Where(c=>c.Visible).ToList();text.First(x=>x.MaxLength==80).Text="端到端发布";
+            Press(form,"下一步 · 模拟充值");Check(form.LayerCount==1&&db.Stats()[0]==48,"仅标题不发布");text.First(x=>x.MaxLength==64).Text="演示商户";
+            Press(form,"下一步 · 模拟充值");Check(form.LayerCount==1&&db.Stats()[0]==48,"未选素材不发布");
             Press(form,"选择图片 / GIF…");
             Check(form.LayerCount==2,"内置文件选择器可叠加在编辑器上");
             var pick=All(form).OfType<TextBox>().First(c=>c.Visible&&c.Top==320);
             var address=All(form).OfType<TextBox>().First(c=>c.Visible&&c.Top==9);
+            string other=Directory.CreateDirectory(Path.Combine(dir,"other")).FullName;
+            foreach(string d in new[]{other,dir})File.Copy(Path.Combine(root,"samples","横幅动画.gif"),Path.Combine(d,"横幅动画.gif"));
+            address.Text=other;Press(form,"转到");
             pick.Text="横幅动画.gif";address.Text=dir;Press(form,"转到");
             Check(pick.Text=="","切换文件夹后清空之前的文件名");
+            address.Text=Path.Combine(root,"samples");Press(form,"转到");
+            Snapshot(form,Path.Combine(dir,"文件选择.png"));
+            Press(form,"取消");Check(form.LayerCount==1,"选择文件取消返回编辑器");
+            Press(form,"选择图片 / GIF…");pick=All(form).OfType<TextBox>().First(c=>c.Visible&&c.Top==320);
             pick.Text=Path.Combine(root,"samples","横幅动画.gif");Press(form,"打开文件");
             Check(form.LayerCount==1,"选择 GIF 并返回编辑器");
             var selector=All(form).OfType<ComboBox>().First(c=>c.Visible&&c.Items.Count==4);
             selector.SelectedIndex=2;var zoom=All(form).OfType<TrackBar>().First(c=>c.Visible);zoom.Value=165;
             Snapshot(form,Path.Combine(dir,"裁剪工作台.png"));
             Press(form,"下一步 · 模拟充值");Check(form.LayerCount==2,"发布前弹出模拟充值");
+            Snapshot(form,Path.Combine(dir,"充值.png"));Observe(form,"充值页");
             Press(form,"取消");Check(db.Stats()[0]==48 && form.LayerCount==1,"取消充值不新增条目");
             Press(form,"下一步 · 模拟充值");Press(form,"充值并添加（模拟）");
             Check(db.Stats()[0]==49 && form.LayerCount==0,"确认充值后恰好新增一条");
+            Snapshot(form,Path.Combine(dir,"新增.png"));
+            using(var db2=new Database(file,true))Check(db2.Stats()[0]==49,"发布后重新读取49条");
             int created=db.Query("端到端发布",-1).Single();byte[] exported;var item=db.Get(created,true,out exported);
             using(var m=new Media(exported))Check(item.Width==120&&item.Height==90&&m.Count==2,"界面发布的 GIF 为实际 120×90 像素");
             form.Edit(created);All(form).OfType<TextBox>().First(c=>c.Visible&&c.MaxLength==80).Text="更新后的广告";Press(form,"保存修改");
+            Check(db.Stats()[0]==49,"修改后仍为49条");
             Check(db.Query("更新后的广告",-1).SequenceEqual(new[]{created}),"界面修改并保存");
             Press(form,"▤ 广告库管理");
             var grid=All(form).OfType<DataGridView>().Single();
@@ -95,13 +136,15 @@ internal static class Checks {
             grid.CurrentCell=row.Cells[0];Press(form,"删除");Press(form,"取消");Check(db.Query("更新后的广告",-1).Length==1,"取消删除保留记录");
             Press(form,"删除");Press(form,"确认删除");Check(db.Query("更新后的广告",-1).Length==0,"确认删除后列表及文件同步更新");
             Press(form,"另存为");var saveName=All(form).OfType<TextBox>().First(c=>c.Visible&&c.Top==320);
-            string copy=Path.Combine(dir,"copy-"+Guid.NewGuid().ToString("N")+".adb");saveName.Text=copy;Press(form,"创建文件");
+            string copy=Path.Combine(dir,"copy-"+Guid.NewGuid().ToString("N")+".adb");
+            saveName.Text=file;Press(form,"创建文件");Check(form.LayerCount==1,"另存拒绝同名覆盖");saveName.Text=copy;Press(form,"创建文件");
             Check(form.Db.PathName==copy&&form.Db.Stats()[0]==48,"另存为自包含广告库并切换");
             Press(form,"新建库");var newName=All(form).OfType<TextBox>().First(c=>c.Visible&&c.Top==320);
             string empty=Path.Combine(dir,"empty-"+Guid.NewGuid().ToString("N")+".adb");newName.Text=empty;Press(form,"创建文件");
             Check(form.Db.PathName==empty&&form.Db.Stats()[0]==0,"新建空库与空广告墙");
             Press(form,"打开库");var openName=All(form).OfType<TextBox>().First(c=>c.Visible&&c.Top==320);openName.Text=corruptFile;Press(form,"打开文件");
             Check(form.LayerCount==1&&form.Db.PathName==empty,"打开损坏库时原库保持可用");
+            Snapshot(form,Path.Combine(dir,"损坏库.png"));
             openName.Text=copy;Press(form,"打开文件");Check(form.LayerCount==0&&form.Db.Stats()[0]==48,"键盘输入路径加载选定文件");
             form.Details(1);Check(form.LayerCount==1,"从广告库查看素材详情");Key(form,Keys.F12);Check(form.ExitRequested,"在详情层按 F12 退出");
         }
@@ -144,6 +187,36 @@ internal static class Checks {
                 }
             }
         }
+        foreach(string page in new[]{"首页","文件选择","充值"})
+        using(var db=new Database(file,true))using(var f=new MainForm(db,true)){
+            f.Show();Application.DoEvents();
+            if(page!="首页"){
+                f.Edit(null);
+                var boxes=All(f).OfType<TextBox>().Where(x=>x.Visible).ToList();
+                boxes.First(x=>x.MaxLength==80).Text="退出验证";
+                boxes.First(x=>x.MaxLength==64).Text="测试";
+                Press(f,"选择图片 / GIF…");
+                if(page=="充值"){
+                    All(f).OfType<TextBox>().First(x=>x.Visible&&x.Top==320).Text=Path.Combine(root,"samples","横幅动画.gif");
+                    Press(f,"打开文件");Press(f,"下一步 · 模拟充值");
+                    Check(f.LayerCount==2,"退出前进入充值确认");
+                }
+            }
+            Key(f,Keys.F12);
+            using(var again=new Database(file,true))
+                Check(f.ExitRequested&&again.Query("退出验证",-1).Length==0,page+" F12 退出且未写入草稿");
+        }
+        foreach(int n in new[]{0,7,16777217}){
+            bool rejected=false;
+            try{using(var media=new Media(new byte[n])){}}
+            catch(InvalidDataException){rejected=true;}
+            Check(rejected,"拒绝异常素材 字节数 "+n);
+        }
+        foreach(string name in new[]{"电脑城素材.png","横幅动画.gif"})
+        using(var media=new Media(File.ReadAllBytes(Path.Combine(root,"samples",name))))
+            foreach(var sz in Formats.Sizes)
+                using(var result=new Media(media.Crop(sz,media.Region(sz,1,.5f,.5f))))
+                    Check(result.Picture.Size==sz&&result.Count==media.Count,name+" 尺寸与帧数 "+sz);
         File.WriteAllLines(record,rows,new UTF8Encoding(true));
     }
 }
